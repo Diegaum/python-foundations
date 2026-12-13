@@ -14,21 +14,27 @@ INCIDENTS = [
 
 
 def services(incidents):
-    """Return the distinct service names, sorted alphabetically, as a list."""
-    # TODO: tuple unpacking + a set + sorted()
-    raise NotImplementedError
+    """Return the distinct service names, sorted alphabetically, as a list."""    
+    services_set = set()
+    for incident_id, service, severity in incidents:
+        services_set.add(service)
+    return sorted(services_set)
 
 
 def count_by_service(incidents):
-    """Return a dict mapping service -> number of incidents."""
-    # TODO: plain dict with .get(key, 0), then try collections.Counter
-    raise NotImplementedError
+    """Return a dict mapping service -> number of incidents."""    
+    count_dict = {}
+    for _, service, _ in incidents:
+        count_dict[service] = count_dict.get(service, 0) + 1
+    return count_dict
 
 
 def ids_by_severity(incidents):
-    """Return a dict mapping severity -> list of incident ids, in input order."""
-    # TODO: dict.setdefault or collections.defaultdict(list)
-    raise NotImplementedError
+    """Return a dict mapping severity -> list of incident ids, in input order."""    
+    groups = {}
+    for incident_id, _, severity in incidents:
+        groups.setdefault(severity, []).append(incident_id)
+    return groups
 
 
 if __name__ == "__main__":
