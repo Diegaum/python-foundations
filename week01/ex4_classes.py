@@ -13,28 +13,27 @@ class Incident:
     id: str
     service: str
     severity: str
-
-    # TODO: add a property `rank` that returns SEVERITY_RANK[self.severity]
-    #       (@property, like a C# get-only property)
+    
+    @property
+    def rank(self):
+        return SEVERITY_RANK[self.severity]
 
 
 @dataclass
 class TriageQueue:
     items: list = field(default_factory=list)  # never use a bare [] default: it is shared
 
-    def push(self, incident):
-        # TODO: append
-        raise NotImplementedError
+    def push(self, incident):        
+        self.items.append(incident)
 
     def pop_most_urgent(self):
-        """Remove and return the incident with the highest rank (first one wins ties)."""
-        # TODO: max(..., key=...) then list.remove
-        raise NotImplementedError
+        """Remove and return the incident with the highest rank (first one wins ties)."""           
+        incident = max(self.items, key=lambda x: x.rank)
+        self.items.remove(incident)
+        return incident
 
-    def __len__(self):
-        # TODO: lets you call len(queue), like implementing Count
-        raise NotImplementedError
-
+    def __len__(self):                
+        return len(self.items)
 
 if __name__ == "__main__":
     a = Incident("INC-1", "search", "low")

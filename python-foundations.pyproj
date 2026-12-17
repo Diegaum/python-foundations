@@ -4,7 +4,7 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>881cb494-f4e2-4b35-af2a-0117caafca0b</ProjectGuid>
     <ProjectHome>.</ProjectHome>
-    <StartupFile>week01\ex3_strings.py</StartupFile>
+    <StartupFile>week01\ex4_classes.py</StartupFile>
     <SearchPath>
     </SearchPath>
     <WorkingDirectory>.</WorkingDirectory>
