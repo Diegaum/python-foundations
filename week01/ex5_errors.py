@@ -15,15 +15,23 @@ def load_threshold(text):
 
     Raise ConfigError (chained with `raise ... from e`) if the JSON is invalid,
     the key is missing, or the value is not a positive int.
-    """
-    # TODO: json.loads, except (json.JSONDecodeError, KeyError) as e
-    raise NotImplementedError
+    """    
+    try:
+        data = json.loads(text)
+        threshold = data["threshold_ms"]
+        if type(threshold) is not int or threshold <= 0:
+            raise ConfigError(f"Invalid threshold: {threshold}")
+        return threshold
+    except (json.JSONDecodeError, KeyError, TypeError) as e:
+        raise ConfigError("Invalid configuration") from e
 
 
 def safe_ratio(a, b):
-    """Return a / b, or None when b is 0. Use try/except ZeroDivisionError, not an if."""
-    # TODO
-    raise NotImplementedError
+    """Return a / b, or None when b is 0. Use try/except ZeroDivisionError, not an if."""    
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return None       
 
 
 if __name__ == "__main__":
