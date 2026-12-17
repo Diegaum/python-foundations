@@ -9,27 +9,23 @@ LATENCIES_MS = {"api": 120, "db": 340, "cache": 4, "queue": 85, "search": 510}
 
 
 def slow_services(latencies, threshold_ms):
-    """Names of services slower than threshold_ms, slowest first."""
-    # TODO: sorted() with key= and reverse=True, filtered by a comprehension
+    """Names of services slower than threshold_ms, slowest first."""    
     return [service for service, latency in sorted(latencies.items(), key=lambda x: x[1], reverse=True) if latency > threshold_ms]
     
 
 
 def to_seconds(latencies):
-    """Same dict but values in seconds, rounded to 3 decimals."""
-    # TODO: dict comprehension
+    """Same dict but values in seconds, rounded to 3 decimals."""    
     return {service: round(latency / 1000, 3) for service, latency in latencies.items()}
 
 
 def squares_of_evens(n):
-    """Squares of the even numbers from 0 up to and including n."""
-    # TODO: list comprehension over range()
+    """Squares of the even numbers from 0 up to and including n."""    
     return [x**2 for x in range(n + 1) if x % 2 == 0]
 
 
 def total_latency(latencies):
-    """Sum of all latencies. One built-in call, no loop."""
-    # TODO
+    """Sum of all latencies. One built-in call, no loop."""    
     return sum(latencies.values())
 
 
